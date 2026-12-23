@@ -1,0 +1,23 @@
+name = "tg-guard"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+ADMIN_UID = "123456789"        # 你的 UID
+VERIFY_TIMEOUT = "180"         # 验证超时（秒）
+FILTER_LINKS = "1"             # 过滤链接 1/0
+FLOOD_LIMIT = "5"              # 10 秒内最多消息数，0 关闭
+DELETE_SERVICE_MSG = "1"       # 删除进群/退群提示
+# BLOCK_WORDS = "博彩,代开,USDT"
+# WELCOME_MSG = "欢迎 {name}，请先阅读群规～"
+# FRAUD_DB_URL = "https://raw.githubusercontent.com/LloydAsp/nfd/main/data/fraud.db"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tg-guard"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[triggers]
+crons = ["* * * * *"]
+
+# 机密：npx wrangler secret put BOT_TOKEN / BOT_SECRET
